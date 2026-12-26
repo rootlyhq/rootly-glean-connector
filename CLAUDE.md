@@ -49,6 +49,12 @@ Rootly API data flows through a three-stage pipeline into Glean's indexing API:
 
 The Glean Python SDK (`glean-api-client`) is installed from a zip at `app.glean.com`, not from PyPI. See `setup.sh`. The `glean_schema/object_definitions.py` file defines the custom datasource schema registered with Glean.
 
+## Releases
+
+Release Please (`.github/workflows/release-please.yml`) opens a release PR on `main` and, when that PR merges, tags `vX.Y.Z` and publishes a GitHub release. It also bumps `version.txt`.
+
+PRs are squash-merged with the PR title as the commit subject, so PR titles must follow Conventional Commits: `fix:` bumps the patch version, `feat:` bumps the minor version, and other types (`chore:`, `ci:`, `docs:`) do not trigger a release.
+
 ## Linting
 
 Ruff >=0.15.5. Key config in `ruff.toml`: target Python 3.11, line-length 120, double quotes, spaces. `app.py` has per-file ignores for RUF002/RUF003 (unicode characters in log output).
